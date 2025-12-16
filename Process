@@ -1,0 +1,54 @@
+step1: Create servers private key:
+    openssl genrsa -out localhost.key 2048
+
+step2: create certificate configuration i.e. "cert.conf"
+step3 (optional here): Generate Certificate Signing Request (CSR) Using Server Private Key
+    openssl req -new -key localhost.key -out localhost.csr -config csr.conf
+
+step4: create self signed certificate:
+    openssl req -x509 -new -key localhost.key -out localhost.crt -days 365 -config cert.conf
+
+step:5 verify the generated certificate:
+    openssl x509 -in localhost.crt -text -noout
+
+
+
+IMP FAQ:  
+1. What is a  self signed certificate?
+    When "Issuer == Subject" in a certificate then the cert is self signed. The same private key that belongs to certificate is used to sign that certificate. NO external CA involved.
+
+2. When is CSR required?
+    In your current setup, creating a CSR makes no practical sense.
+    A CSR is only useful when someone else (a CA) is going to sign your certificate.
+    🔍 Why a CSR Exists (Purpose)
+    A CSR (Certificate Signing Request) contains:
+    Your public key
+    Your identity info (CN, SAN, org, etc.)
+    NO private key
+    NO certificate
+    Its only job is: “Dear CA, please sign this public key with your CA private key”
+
+    📌 When CSR IS required
+
+    ✔ Using Let’s Encrypt
+    ✔ Buying a cert from DigiCert / GlobalSign
+    ✔ Internal enterprise PKI
+    ✔ Cloud-managed cert services
+    Flow: Private Key → CSR → CA → Signed Certificate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
